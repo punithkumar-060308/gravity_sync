@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GravitySync - Join</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div id="join-ui">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1>GravitySync</h1>
+            <p>Hold your phone steady and JUMP!</p>
+        </div>
+
+        <div class="stat-circle" id="jump-circle">
+            <div class="stat-value" id="jump-height-val">0</div>
+            <div class="stat-label">Power</div>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <h3 style="color: rgba(255,255,255,0.7);">Crowd Energy</h3>
+            <div class="energy-container">
+                <div class="energy-fill" id="energy-fill" style="background: linear-gradient(90deg, #ff0055, #ffdd00);"></div>
+                <div class="energy-label" id="energy-label">0%</div>
+            </div>
+        </div>
+        
+        <!-- Fallback/Debug button if DeviceMotion is not available -->
+        <div id="auth-overlay" style="margin-top: 20px;">
+            <button id="jump-button">Enable Motion Sensors</button>
+        </div>
+        
+        <div class="debug-info" id="debug-log">Waiting for motion...</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/join.js"></script>
+</body>
+</html>

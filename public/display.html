@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GravitySync - Display</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+    <div id="canvas-container">
+        <canvas id="gravity-canvas"></canvas>
+    </div>
+
+    <div id="display-ui">
+        <div class="top-bar">
+            <div class="panel qr-panel">
+                <h3>SCAN TO JUMP</h3>
+                <img id="qr-img" src="" alt="QR Code generating..." />
+                <div id="join-url" style="font-family: monospace; font-size: 12px; margin-top: 5px;"></div>
+            </div>
+            
+            <div class="panel leaderboard">
+                <h2>Top Jumpers</h2>
+                <ul class="leaderboard-list" id="leaderboard-ul">
+                    <!-- Leaderboard items injected here -->
+                    <li>Waiting for players...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bottom-bar panel">
+            <h1>CROWD ENERGY</h1>
+            <div class="energy-container">
+                <div class="energy-fill" id="energy-fill"></div>
+                <div class="energy-label" id="energy-label">0%</div>
+            </div>
+            <div id="antigravity-alert" style="display:none; color: var(--secondary-color); font-size: 2rem; font-weight: bold; text-transform: uppercase; animation: pulse 0.5s infinite alternate;">
+                ANTIGRAVITY DETECTED!
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/display.js"></script>
+</body>
+</html>
